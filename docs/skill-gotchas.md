@@ -10,4 +10,8 @@
 - emulator-qa.md §Hooks: headless Mesen has no pad in port 2 (`emu.setInput(.., 1)` does nothing): poke the game's own "newly pressed" byte from an exec hook where it is tested.
 - pipeline.md §Identity build: an LZ packer that misses the original by a few bytes: walk the original's tokens beside your own greedy choice at the same position and count the misses by length, distance, previous token and run. That gave three rules here in a few minutes: no overlapping copies, a 256-byte cap, and two literals (no search at the second byte) for a 2-byte match at distance 65-256.
 - pipeline.md §Identity build: blank the packed ranges (`FF`) before writing the blocks back, else a block the writer skips still compares equal.
+- pipeline.md §Marker build: mark the pictures too, not just the strings: one tile sheet had two readers (a tilemap, and sprite lists with fixed tile numbers), and only the marker build showed that the second still drew Japanese.
+- platform-snes.md §Engine patching: for a short fixed list, let the build draw each line proportionally and cut it into tiles, load them per page, and keep the game's typing routine: no runtime VWF, one small DMA hook, original timing.
+- platform-snes.md: asar 1.91 prints a deprecation warning for `warnpc`; use `assert pc() <= $xxxxxx`.
+- pipeline.md §Identity build: a pure-Python packer over the whole ROM took most of a minute per build: copy unedited resources as they are and let only the identity test pack everything again.
 - SKILL.md §TSV edits: the Edit tool also strips a trailing space at the end of a `.tbl` line (`01= `): name the space `<sp>`.

@@ -1,0 +1,20 @@
+# From a moves_* state (PLAYERS MONSTER SELECT, cursor on that monster): change monster while the letters are still loading
+# or typing, at a different moment each time, then let the last page finish. Every page must show its own lines.
+4 right
+3 -
+4 right
+9 -
+4 down
+14 -
+4 left
+17 -
+4 left
+19 -
+4 up
+22 -
+4 right
+27 -
+4 right
+90 -
+4 down
+700 -

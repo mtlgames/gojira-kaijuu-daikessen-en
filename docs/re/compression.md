@@ -23,7 +23,8 @@ Kinds, by the first bytes:
 | ids 152-161, 172-181 | monster animation tables and raw 4bpp sprites, sent straight to VRAM | `$C0:2F71`, `DA82` |
 
 `tools/resources.py` splits a resource into parts and joins them again; `build.assemble` lays all of them out. One that outgrows
-its place goes to bank `$E8` and up, the rest stay put. Verified in-game with `tools/re/probe_build.py` (27 and 47 moved).
+its place goes to bank `$EA` and up (`$E8-$E9` hold the English move list), the rest stay put. Verified in-game with
+`tools/re/probe_build.py` (27 and 47 moved) and with the marker build (every picture redrawn).
 
 ## Quadrant pictures - verified
 Resource 39 is 256 Mode 7 tiles holding every 2x2 pattern of 4 colours. Splash names (27-38) and staff pages (46-56) are

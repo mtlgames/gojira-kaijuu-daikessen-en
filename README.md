@@ -29,7 +29,8 @@ In progress: nothing is translated yet. See `docs/status.md`.
 
 ## Build your own patched ROM
 
-Needs Python 3.12+ and your own dump of the Japanese game.
+Needs Python 3.12+ with Pillow, [asar](https://github.com/RPGHacker/asar) 1.91 in `tools/asar/`, and your own dump of the
+Japanese game.
 
 ```sh
 git clone https://github.com/mtlgames/gojira-kaijuu-daikessen-en

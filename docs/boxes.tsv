@@ -1,0 +1,9 @@
+# group	wrap	line_max	shot	note
+# Measured in-game with the marker build (tools/markers.py); checked by tools/box_check.py. line_max is in dots here.
+move_title	px	208	work/qa/shots/box_moves_mechagodzilla.png	13 capitals of the game's own font (A-Z and space only); already English
+move_name	px	208	work/qa/shots/box_moves_mechagodzilla.png	hi-res dots, fonts/moves.txt; 5 lines a page, so a name may take 2 lines (\n) on every page but Mechagodzilla's
+title_logo	px	256	work/qa/shots/box_title.png	resource 2: rows 49-236 of the picture show, the copyright starts at 238; at most 255 different 8x8 cells; also dimmed behind SET UP
+stage_name	px	128	work/qa/shots/box_stage_7.png	resource 19: 16 rows high; centre it on x = 56 (0-112), up to 128 fits; all ten names together at most 51 blocks of 16x16; also on the stage card (box_card_gigan.png)
+vs_splash	px	256	work/qa/shots/box_splash_supermecha.png	resources 27-37: 64 rows high, all of it shows
+staff	px	256	work/qa/shots/box_staff_2.png	resources 46-56: rows 0-207 of 224 show; keep text off the monster where the Japanese does (docs/re/graphics.md)
+name_plate	px	64	work/qa/shots/box_vs_gigan.png	resources 67-77: 24 rows; four lines of fonts/tiny.txt (16 letters each) read well; same dots on box_enemy_ghidorah.png and box_moves_gigan.png

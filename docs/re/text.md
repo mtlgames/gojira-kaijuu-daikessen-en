@@ -22,6 +22,10 @@ The text to translate is in `script/moves.json`, written by `tools/script.py dum
 - **Screen:** BG mode 5 (512 dots wide, BG1 tiles at VRAM word `$4000`, map at `$0000`). A cell is 16 x 8 hi-res dots, a glyph
   16 x 16. The text starts at column `$12` row 9 and has columns `$12-$1F` (14 cells = 224 hi-res dots) and rows 9-20: the name
   plus up to 5 moves.
-- **For English:** the longest page has 5 moves of 1 line each. At 8 hi-res dots a letter, two letters fit in a cell: 28 letters
-  a line, enough for every full move name (longest reference name: "High-Temperature Geothermal Napalm", 34, needs a
-  second line or a 6-dot font). Rows are free too: 5 moves use 10 of 11 rows after the name.
+- **English (verified in-game):** `tools/movefont.py` draws each line in `fonts/moves.txt` (letters of any width) and cuts it into
+  cells; `asm/moves.asm` loads the page's own cells into font cells `$20-$BF` (32 a line, 5 lines, one DMA a frame at `$C0:10B3`)
+  before the typing starts, so the reader, timing and cursor are the game's own. Letters and text are in banks `$E8-$E9`
+  (`$E8:2800` = pointers and pages); the loader sits where the old text was. No English in `script/moves.json` = none of this.
+- **Room:** 208 dots a line (13 cells; the 14th is for the cursor) and 5 lines a page, so on every page but Mechagodzilla's a name may
+  take two lines (`\n` in `en`). Letters are 2 dots apart, 1 where a line only fits that way. "High-Temperature Geothermal
+  Napalm" is 233 dots, over two lines; every other reference name in the glossary fits on one.

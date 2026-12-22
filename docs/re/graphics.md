@@ -47,6 +47,19 @@ Every text below, line by line, is in `script/pictures.json` (staff names includ
 The plates on the player select are the same 24 tiles doubled in width for mode 5 (`$C0:1663`, guess from the code), so the
 hi-res screen gives them no extra detail.
 
+## Drawing them in English
+`tools/pictures.py` turns each resource above into an image and back (`store` gives the edits for `build.assemble`). The boxes,
+measured with the marker build (`tools/markers.py`), are in `docs/boxes.tsv`. Verified in-game with the marker build:
+
+- **Stage names are drawn twice** from resource 19's tiles: by its tilemap on VS SET UP, and on the stage card as 16 x 16 sprites
+  with fixed tile numbers. The sprite lists are resource 20 (byte 0 = 9 lists, their offsets, then x, y, tile, attributes for each
+  piece, stages 1-9; the last offset is animation data). `pictures.py` writes both from one image; ten names share 51 blocks.
+- **Title logo:** only rows 49-236 of the 256 show. It shares its tiles with nothing, at most 255 different cells.
+- **Staff pages:** rows 0-207 show. The monster stands in front of the text, left, right or centre: see `work/states/staff_*.png`.
+- **Name plates:** all three screens draw the same 64 x 24 dots, the player select doubles them in width. The colours on screen are
+  the monster's, not the ones in the plate's own palette (number 15 is white for some, dark blue for others): draw a plate only
+  with the colour numbers its Japanese letters use.
+
 ## Already English
 0 TOHO CO., LTD. PRESENTS, 1 Alfa System, 3 copyright, 4 SELECT STEREO/MONO, 8 ENEMY/PLAYER, 11 PLAYERS/ENEMY MONSTER SELECT,
 16 ENEMY'S DATA, 22 1P/2P, 24 PLAYER 1/2 VS, 26 menu and SET UP, 38 VS, 40 PUSH START BUTTON! CONTINUE and digits, 42 GAME OVER,

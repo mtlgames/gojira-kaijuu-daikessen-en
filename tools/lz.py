@@ -8,6 +8,7 @@ Stream: one flag byte per 8 items, lowest bit first. Bit 1 = one literal byte. B
   .. with b>>3 = 0    one more byte n: 0 ends the stream, else length 2 + n
 Table: byte 'a', count, 0, then one 24-bit CPU address per resource.
 """
+import functools
 import sys
 from pathlib import Path
 
@@ -64,9 +65,11 @@ def longest(data, at):
     return best
 
 
+@functools.lru_cache(maxsize=None)
 def compress(data):
-    """The packer the game was made with: every stream in the ROM comes out byte for byte (tests/test_identity.py)."""
-    data = bytes(data)
+    """The packer the game was made with: every stream in the ROM comes out byte for byte (tests/test_identity.py).
+
+    Cached (so `data` must be bytes): all 250 streams take most of a minute."""
     items, at = [], 0  # (flag bit, bytes)
     while at < len(data):
         n, dist = longest(data, at)

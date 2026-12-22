@@ -48,7 +48,7 @@ def unpack(rom, start, end):
 
 
 def pack(parts):
-    blobs = [lz.compress(data) if kind == "lz" else bytes(data) for kind, data in parts]
+    blobs = [lz.compress(bytes(data)) if kind == "lz" else bytes(data) for kind, data in parts]
     if parts[0][0] != "head":
         return b"".join(blobs)
     offsets, at = b"", 6 + len(blobs[0])
