@@ -1,0 +1,12 @@
+# Cold boot: Toho logo, title screen, Start into the menus and on with the default choices.
+1200 -
+4 start
+200 -
+4 start
+200 -
+4 start
+200 -
+4 start
+200 -
+4 start
+200 -
