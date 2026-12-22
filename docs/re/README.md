@@ -10,6 +10,6 @@ code depends on it. Addresses are for the dump in `rom.sha1`. HiROM: CPU `$C0:00
 | [graphics.md](graphics.md) | graphics-text survey: every Japanese picture, its resource and screen | verified (static + tour) |
 | [engine.md](engine.md) | main loop, mode variables, tasks, screen routines, secret codes, how to force a screen | mostly verified |
 
-Tools: `tools/lz.py` (unpack), `tools/movetext.py` (text), `tools/m7pic.py` (splash and staff pictures), `tools/re/`
+Tools: `tools/lz.py` (unpack, pack), `tools/resources.py` (resources as parts), `tools/movetext.py` (text), `tools/m7pic.py` (splash and staff pictures), `tools/re/`
 (flow-following disassembler, execution / ROM-read / resource logs, contact sheets), `tools/debug/` (warps to every screen).
 `tests/test_recon.py` checks the facts here against the ROM.

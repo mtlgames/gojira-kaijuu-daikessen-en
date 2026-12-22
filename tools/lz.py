@@ -50,6 +50,50 @@ def decompress(data, pos):
                 raise ValueError(f"output over 64 KB at {pos:X}")
 
 
+def longest(data, at):
+    """(length, distance) of the longest earlier copy of data[at:], the nearest one of that length; (0, 0) if none."""
+    best, n, lo = (0, 0), 2, max(0, at - 2048)
+    while n <= 256 and at + n <= len(data):
+        j = data.rfind(data[at:at + n], lo, at)  # the original packer never lets a copy overlap its own output
+        if j < 0:
+            break
+        while n < 256 and at + n < len(data) and j + n < at and data[j + n] == data[at + n]:
+            n += 1
+        best = (n, at - j)
+        n += 1
+    return best
+
+
+def compress(data):
+    """The packer the game was made with: every stream in the ROM comes out byte for byte (tests/test_identity.py)."""
+    data = bytes(data)
+    items, at = [], 0  # (flag bit, bytes)
+    while at < len(data):
+        n, dist = longest(data, at)
+        if n < 2 or n == 2 and dist > 64:
+            # a 2-byte match 65-256 back has no short form: the original writes both bytes as they are
+            count = 2 if n == 2 and dist <= 256 else 1
+            items += [(1, data[at + k:at + k + 1]) for k in range(count)]
+            at += count
+            continue
+        far = 0x800 - dist
+        if n <= 3 and dist <= 64:
+            code = bytes([0x80 | (n - 2) << 6 | 64 - dist])
+        elif n <= 17:
+            code = bytes([(n - 2) << 3 | far >> 8, far & 0xFF])
+        else:
+            code = bytes([far >> 8, far & 0xFF, n - 2])
+        items.append((0, code))
+        at += n
+    items.append((0, b"\x07\xff\x00"))
+    out = bytearray()
+    for i in range(0, len(items), 8):
+        group = items[i:i + 8]
+        out.append(sum(bit << k for k, (bit, _) in enumerate(group)))
+        out += b"".join(code for _, code in group)
+    return bytes(out)
+
+
 def table(rom):
     n = rom[TABLE + 1]
     ptrs = [int.from_bytes(rom[TABLE + 3 + i * 3:TABLE + 6 + i * 3], "little") & 0x3FFFFF for i in range(n)]

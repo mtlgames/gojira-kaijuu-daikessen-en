@@ -8,4 +8,6 @@
 - emulator-qa.md §Debug tool: a warp that is a Lua coroutine (wait on RAM, press, idle) and ends with `L.stop()` needs no frame budget per scene; `scene_states.py` accepts it (the final shot and state still get written).
 - emulator-qa.md §Debug tool: a RAM flag can hold while the screen is blank or mid-scroll (6 of 109 scenes here): also require the screen's own graphics resource to have loaded, and look at every proof shot once.
 - emulator-qa.md §Hooks: headless Mesen has no pad in port 2 (`emu.setInput(.., 1)` does nothing): poke the game's own "newly pressed" byte from an exec hook where it is tested.
+- pipeline.md §Identity build: an LZ packer that misses the original by a few bytes: walk the original's tokens beside your own greedy choice at the same position and count the misses by length, distance, previous token and run. That gave three rules here in a few minutes: no overlapping copies, a 256-byte cap, and two literals (no search at the second byte) for a 2-byte match at distance 65-256.
+- pipeline.md §Identity build: blank the packed ranges (`FF`) before writing the blocks back, else a block the writer skips still compares equal.
 - SKILL.md §TSV edits: the Edit tool also strips a trailing space at the end of a `.tbl` line (`01= `): name the space `<sp>`.

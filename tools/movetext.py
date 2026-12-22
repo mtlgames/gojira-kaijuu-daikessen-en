@@ -42,6 +42,15 @@ def encode(text, table):
     return bytes(out)
 
 
+def pack(texts, table):
+    """The pointer table and the 8 pages behind it, as the bytes from POINTERS on."""
+    pointers, body = bytearray(), bytearray()
+    for text in texts:
+        pointers += (FIRST + len(body)).to_bytes(2, "little")
+        body += encode(text, table)
+    return bytes(pointers + body)
+
+
 def main():
     rom, table = ROM.read_bytes(), load_table()
     at = FIRST
