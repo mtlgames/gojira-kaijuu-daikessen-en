@@ -14,4 +14,8 @@
 - platform-snes.md §Engine patching: for a short fixed list, let the build draw each line proportionally and cut it into tiles, load them per page, and keep the game's typing routine: no runtime VWF, one small DMA hook, original timing.
 - platform-snes.md: asar 1.91 prints a deprecation warning for `warnpc`; use `assert pc() <= $xxxxxx`.
 - pipeline.md §Identity build: a pure-Python packer over the whole ROM took most of a minute per build: copy unedited resources as they are and let only the identity test pack everything again.
+- translation.md §Review: a story verdict written before the first `qa_gate.py init` never counts, and touching or rewriting the same file doesn't help (verdict times are kept by content): run `init`, review, then `qa_gate.py verdict`.
+- graphics.md §Lettering: poster lettering needs no font: letters as polygons on a 12-high grid, scaled down from 8x with a box filter, take any width, lean or flared corners from one table (`fonts/slab.txt`, `tools/draw.py`).
+- graphics.md §Lettering: small letters with a drop shadow need 1-dot strokes: the shadow of a 2-dot stroke fills a 1-dot counter and the word turns to a blob.
+- graphics.md §Edit and re-import: a logo over its tile budget (263 of 253 cells) fitted once each line of lettering started on an 8-dot row.
 - SKILL.md §TSV edits: the Edit tool also strips a trailing space at the end of a `.tbl` line (`01= `): name the space `<sp>`.

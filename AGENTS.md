@@ -8,7 +8,8 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/gojira_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Scenes:   `python -X utf8 tools/debug/regen.py [name or "glob_*" ..]` (cold boot to any screen by name, state + proof shot in `work/states/`; no names = all 109. Names: `tools/debug/scenes.tsv`)
-- Boxes:    `python -X utf8 tools/box_check.py` (every text has a measured box, `docs/boxes.tsv`; `--shoot` rebuilds and boots the marker ROM). Width of a move name: `python -X utf8 tools/movefont.py "Atomic Fire"`. Pictures to PNG: `python -X utf8 tools/pictures.py OUTDIR`
+- Boxes:    `python -X utf8 tools/box_check.py` (every text has a measured box, `docs/boxes.tsv`; `--shoot` rebuilds and boots the marker ROM). Width of a move name: `python -X utf8 tools/movefont.py "Atomic Fire"`. Pictures to PNG: `python -X utf8 tools/pictures.py OUTDIR` (Japanese), `python -X utf8 tools/draw.py OUTDIR` (English, as the build draws them from `script/pictures.json`)
+- Text:     `python -X utf8 tools/batches.py fix FILE.tsv` (id<TAB>English) edits `script/`; then `python -X utf8 tools/translate_check.py` (text, story verdict, pictures)
 - Doctor:   `python -X utf8 tools/doctor_check.py` (phase-0 check: repo wiring, guard, build + smoke)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (added in phase 9; patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)

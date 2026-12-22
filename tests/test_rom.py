@@ -1,4 +1,4 @@
-"""The dump and the built ROM carry a valid SNES header (HiROM + FastROM, 20 Mbit, no battery save)."""
+"""The dump (20 Mbit) and the built ROM (32 Mbit) carry a valid SNES header (HiROM + FastROM, no battery save)."""
 import sys
 from pathlib import Path
 
@@ -19,8 +19,8 @@ def snes_checksum(rom):
 
 
 def test_header(tmp_path):
-    for rom in (build.SRC.read_bytes(), build.build(tmp_path / "out.sfc").read_bytes()):
-        assert len(rom) == 0x280000
+    for rom, size in ((build.SRC.read_bytes(), 0x280000), (build.build(tmp_path / "out.sfc").read_bytes(), build.FULL)):
+        assert len(rom) == size
         assert rom[0xFFD5:0xFFD9] == bytes((0x31, 0x00, 0x0C, 0x00))
         complement, checksum = (int.from_bytes(rom[a:a + 2], "little") for a in (0xFFDC, 0xFFDE))
         assert complement ^ checksum == 0xFFFF

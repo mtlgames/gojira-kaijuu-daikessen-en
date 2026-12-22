@@ -2,9 +2,9 @@
 
     python -X utf8 build.py
 
-Checks the dump against rom.sha1 first. Then it writes every resource back, redrawn ones packed again, with new pointers and
-a new checksum. Once script/moves.json has English, tools/movefont.py draws the move list into bank $E8 and the ROM is 4 MB;
-without it the output is the unmodified game.
+Checks the dump against rom.sha1 first. Then it writes every resource back, with new pointers and a new checksum. The English
+in script/pictures.json is drawn into its pictures (tools/draw.py), which are packed again; that in script/moves.json is drawn
+into bank $E8 (tools/movefont.py), and the ROM grows to 4 MB. Without any English the output is the unmodified game.
 """
 import sys
 from pathlib import Path
@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.append(str(ROOT / "tools"))
 
 import check_rom  # noqa: E402
+import draw  # noqa: E402
 import lz  # noqa: E402
 import movefont  # noqa: E402
 import movetext  # noqa: E402
@@ -95,7 +96,8 @@ def translate(src, moves, edits=None):
 
 def build(out=OUT):
     check_rom.check()
-    rom = translate(SRC.read_bytes(), script.load(script.MOVES))
+    src = SRC.read_bytes()
+    rom = translate(src, script.load(script.MOVES), draw.edits(src, script.load(script.PICTURES)))
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     if not out.exists() or out.read_bytes() != rom:  # the same ROM keeps its time: QA sheets are dated against it

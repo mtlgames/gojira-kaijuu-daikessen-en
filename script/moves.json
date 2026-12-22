@@ -17,7 +17,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "放射火炎",
-  "en": "",
+  "en": "Atomic Fire",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -28,7 +28,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "ハイパー放射熱線",
-  "en": "",
+  "en": "Hyper Atomic Heat Ray",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -39,7 +39,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "ハンマーフック",
-  "en": "",
+  "en": "Hammer Hook",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -50,7 +50,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "ウラニウム放射熱線",
-  "en": "",
+  "en": "Uranium Atomic Heat Ray",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><end>"
  },
@@ -72,7 +72,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "甲羅体当り",
-  "en": "",
+  "en": "Carapace Slam",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -83,7 +83,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "回転しっぽ攻撃",
-  "en": "",
+  "en": "Spinning Tail Strike",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -94,7 +94,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "空中回転しっぽ攻撃",
-  "en": "",
+  "en": "Aerial Spinning Tail Strike",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -105,7 +105,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "急降下体当り",
-  "en": "",
+  "en": "Dive Slam",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><end>"
  },
@@ -127,7 +127,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "引力光線",
-  "en": "",
+  "en": "Gravity Beam",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -138,7 +138,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "急降下キック",
-  "en": "",
+  "en": "Dive Kick",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -149,7 +149,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "百烈攻撃",
-  "en": "",
+  "en": "Hundred-Hit Assault",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -160,7 +160,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "拡散引力光線",
-  "en": "",
+  "en": "Scattering Gravity Beam",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><end>"
  },
@@ -182,7 +182,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "レーザー光線",
-  "en": "",
+  "en": "Laser Beam",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -193,7 +193,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "熱線",
-  "en": "",
+  "en": "Heat Ray",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -204,7 +204,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "バックジャンプ・カッター",
-  "en": "",
+  "en": "Back Jump Cutter",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -215,7 +215,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "ハイパー・ジェノサイド",
-  "en": "",
+  "en": "Hyper Genocide",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><end>"
  },
@@ -237,7 +237,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "地熱ナパーム",
-  "en": "",
+  "en": "Geothermal Napalm",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -248,7 +248,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "殺獣レーザー光線",
-  "en": "",
+  "en": "Beast-Killing Laser Beam",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -259,7 +259,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "ダブルドリル",
-  "en": "",
+  "en": "Double Drill",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -270,7 +270,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "高熱地熱ナパーム",
-  "en": "",
+  "en": "High-Heat Geothermal Napalm",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><end>"
  },
@@ -292,7 +292,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "フィンガーミサイル",
-  "en": "",
+  "en": "Finger Missiles",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -303,7 +303,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "スペースビーム",
-  "en": "",
+  "en": "Space Beam",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>",
   "raw": "<su2>ペースビーム"
@@ -315,7 +315,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "デストファイアー",
-  "en": "",
+  "en": "Desto-Fire",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -326,7 +326,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "変形",
-  "en": "",
+  "en": "Transformation",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -337,7 +337,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "全兵装攻撃",
-  "en": "",
+  "en": "All-Weapons Assault",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><end>"
  },
@@ -359,7 +359,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "放射樹液",
-  "en": "",
+  "en": "Radioactive Sap",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -370,7 +370,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "樹液弾",
-  "en": "",
+  "en": "Sap Bullet",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -381,7 +381,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "百烈触手攻撃",
-  "en": "",
+  "en": "Hundred-Hit Tentacle Assault",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -392,7 +392,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "触手バリアー",
-  "en": "",
+  "en": "Tentacle Barrier",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><end>"
  },
@@ -414,7 +414,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "超音波光線",
-  "en": "",
+  "en": "Ultrasonic Beam",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -425,7 +425,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "百烈衝撃波",
-  "en": "",
+  "en": "Hundred-Hit Shock Wave",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -436,7 +436,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "鱗粉フィールド",
-  "en": "",
+  "en": "Scale Powder Field",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><br>"
  },
@@ -447,7 +447,7 @@
   "box": "move_name",
   "max": 224,
   "jp": "封印エネルギー",
-  "en": "",
+  "en": "Sealing Energy",
   "before": "<on><off><on><off><on><off><on><off>",
   "after": "<on><off><on><off><on><off><on><off><namebr><end>"
  }

@@ -48,6 +48,10 @@ The plates on the player select are the same 24 tiles doubled in width for mode 
 hi-res screen gives them no extra detail.
 
 ## Drawing them in English
+All 36 are redrawn (163 too, though it never shows): `tools/draw.py` draws the English of `script/pictures.json` during the
+build; places, sizes and fonts are in the tables at its top. None is kept Japanese. Checked by `tests/test_draw.py` and by a
+cold boot to every screen. To look at them without the emulator: `python -X utf8 tools/draw.py OUTDIR`.
+
 `tools/pictures.py` turns each resource above into an image and back (`store` gives the edits for `build.assemble`). The boxes,
 measured with the marker build (`tools/markers.py`), are in `docs/boxes.tsv`. Verified in-game with the marker build:
 

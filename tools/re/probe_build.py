@@ -3,7 +3,7 @@
     python -X utf8 tools/re/probe_build.py
 
 - splash name 27 (Godzilla) replaced by picture 28 (Anguirus) turned upside down: packed again, fits in place or moves
-- staff page 47 replaced by page 56, with an incompressible bottom strip so that it must move to bank $E8 (4 MB ROM)
+- staff page 47 replaced by page 56, with an incompressible bottom strip so that it must move to bank $EA (4 MB ROM)
 - first Godzilla move name changed to other cells, one blink pair shorter, so every later page moves
 """
 import random

@@ -11,7 +11,7 @@ helps most.
 
 ## Translation status
 
-In progress: nothing is translated yet. See `docs/status.md`.
+In progress: all text and pictures are in English in the build; testing comes next. See `docs/status.md`.
 
 ## What's here
 
