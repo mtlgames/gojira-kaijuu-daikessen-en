@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check, not started (phase 6, translate, passed 2026-12-23). The build is fully English already.
+- **Phase:** 8. QA in the emulator, not started (phase 7, insert, fit, check, passed 2026-12-23). The build is fully English.
 - **Done:** phase 0; phase 1: `docs/re/` (start at its README), `tests/test_recon.py` proves the formats against the ROM.
   - The only string text is the move list: 8 pages, 33 moves. Everything else is pictures: title logo, 11 VS splash names, 11 staff
     pages, 11 name plates, the stage names. Full list: `docs/re/graphics.md`.
@@ -20,12 +20,14 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Reviews by the review agent (text and story pass): no Critical or Important. Reports in `work/review/`, verdict in `work/qa/story/`.
     After any edit to `script/`, the story pass needs a new review: `tools/translate_check.py` says so.
   - Looked at in-game from a cold boot, all 109 scenes: `work/en/` (made with `tools/debug/regen.py --out work/en`).
-- **Next:** phase 7.
-  - `romdiff.py` check: writes only in the resource table and blocks, the move list, the code hook of `asm/moves.asm`, the header and
-    the new banks from `$E8`. Make it a test, then set phase 7's `check` in `status.json` (say `python -X utf8 tools/check.py`).
-  - `docs/polish.md` with the reviewers' Minor notes, each fixed or waived: those left are taste (Radioactive Sap, Desto-Fire, Osaka Castle
-    Grounds, Advertising), reasons in `glossary.md` and D11-D12.
-  - `inkbox.py` and `rectcover.py` where they add something to `tests/test_draw.py`.
+- **Phase 7:** `tools/check.py --full` is the check (13 s). `tests/test_writes.py`: writes only where the build means to, no reader of the
+  old move list left, no jump into a hook. `tests/test_draw.py` measures centring. `docs/polish.md`: 8 notes, all fixed or waived.
+- **Next:** phase 8 (the skill's `references/emulator-qa.md`).
+  - Copy `$SKILL/assets/visual-qa-brief.md` to `docs/`. Make contact sheets of all 109 scenes from a cold boot of the current build, with
+    Japanese twins from `rom/` (`tools/debug/regen.py --rom .. --out ..`), move lists and pictures zoomed.
+  - Verdicts with the skill's `vqa.py` and the review agent (D8), then `qa_gate.py check`; phase 8's `check` in `status.json` still holds a
+    `$SKILL` placeholder, so set it to a command that runs from the repo root.
+  - `textcover.py`: the only strings are the 8 move pages (`moves_*` scenes). Stress saves: the game has no battery save.
 - **Open bugs:** none.
 - **Waiting on the user:** nothing blocking. For information: the title reads GODZILLA / DESTROY ALL MONSTERS (D9 in `docs/decisions.md`);
   say so if you'd rather keep the Japanese logo.

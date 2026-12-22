@@ -5,7 +5,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 ## Commands (run from repo root)
 - Setup:    `git config core.hooksPath tools/hooks` (once per clone; the pre-commit hook runs the check). Emulator and tools: `python -X utf8 "$(python tools/skill.py)/scripts/fetch_emu.py" mesen --version qa-3` (also `asar --version v1.91`, `flips --version v198`), then copy `tools/emu-config/mesen-settings.json` to `tools/mesen/settings.json`
 - Build:    `python -X utf8 build.py`        -> build/gojira_en.sfc (checks the dump against `rom.sha1` first)
-- Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
+- Check:    `python -X utf8 tools/check.py`  (tests + lint + `docs/polish.md`; the pre-commit hook runs this; `--full` adds the width gate and the story verdict)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/gojira_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Scenes:   `python -X utf8 tools/debug/regen.py [name or "glob_*" ..]` (cold boot to any screen by name, state + proof shot in `work/states/`; no names = all 109. Names: `tools/debug/scenes.tsv`)
 - Boxes:    `python -X utf8 tools/box_check.py` (every text has a measured box, `docs/boxes.tsv`; `--shoot` rebuilds and boots the marker ROM). Width of a move name: `python -X utf8 tools/movefont.py "Atomic Fire"`. Pictures to PNG: `python -X utf8 tools/pictures.py OUTDIR` (Japanese), `python -X utf8 tools/draw.py OUTDIR` (English, as the build draws them from `script/pictures.json`)

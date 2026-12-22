@@ -19,3 +19,5 @@
 - graphics.md §Lettering: small letters with a drop shadow need 1-dot strokes: the shadow of a 2-dot stroke fills a 1-dot counter and the word turns to a blob.
 - graphics.md §Edit and re-import: a logo over its tile budget (263 of 253 cells) fitted once each line of lettering started on an 8-dot row.
 - SKILL.md §TSV edits: the Edit tool also strips a trailing space at the end of a `.tbl` line (`01= `): name the space `<sp>`.
+- pipeline.md §Checks: assembling the hooks onto an all-00 and all-FF image fails in asar (title check, empty stderr text): keep the real header bytes `$FFB0-$FFFF` in both images.
+- pipeline.md §Checks: a raw byte scan for jumps into a hook hits `E2 20 C2 10` (SEP #$20, REP #$10) as `JSR $10C2`; skip that sequence.

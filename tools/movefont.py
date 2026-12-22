@@ -139,11 +139,16 @@ def install(rom, entries, old_font):
     at = TEXT & 0x3FFFFF
     rom[at:at + len(text)] = text
     rom[movetext.POINTERS:movetext.END] = b"\xff" * (movetext.END - movetext.POINTERS)
+    return patch(rom)
+
+
+def patch(rom):
+    """The ROM with asm/moves.asm applied."""
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "rom.sfc"
         out.write_bytes(rom)
         run = subprocess.run([str(ASAR), "--fix-checksum=off", f"-DTEXT=${TEXT:06X}", f"-DTILES=${TILES:06X}", str(ASM), str(out)],
-                             capture_output=True, text=True)
+                             capture_output=True, text=True, errors="replace")
         if run.returncode or run.stderr.strip():
             raise ValueError(f"asar: {run.stdout}{run.stderr}")
         return out.read_bytes()
