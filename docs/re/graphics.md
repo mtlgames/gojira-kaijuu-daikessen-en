@@ -3,8 +3,9 @@
 How it was made: every resource unpacked and looked at (`tools/lz.py dump`, `tools/re/resmontage.py`, `contmontage.py`,
 `tools/m7pic.py`), every raw bank from `$D1:0000` up swept as tiles (monster sprites only), plus a tour of boot, title, set-up,
 attract mode, both select screens, stage card, VS splash, fight, continue, game over, ending and staff roll. Resource ids
-per screen come from `tools/re/reslog.lua`. **Not yet seen in motion:** the VS game's stage select and the screen after a won
-fight; their tiles are in the resources below, and phase 2 must reach them.
+per screen come from `tools/re/reslog.lua`. Every row but 163 has been seen in its screen: `tools/debug/regen.py` reaches each one
+from a cold boot (scene names: `tools/debug/scenes.tsv`). The screens after a fight (STAGE n CLEAR, GODZILLA WIN, DOUBLE K.O.,
+TIME OVER, BONUS POINT) are all English.
 
 ## Japanese to redraw
 
@@ -12,7 +13,7 @@ fight; their tiles are in the resources below, and phase 2 must reach them.
 |---|---|---|---|
 | 2 | ゴジラ 怪獣大決戦 (title logo) | title; dimmed behind SET UP | container: `$1FE0` bytes of tiles + map + palette |
 | 7 | move list font (kanji/kana cells) | player monster select | 4bpp tiles; text itself in [text.md](text.md) |
-| 19 | ランダム, 大阪城周辺, 富士五湖, 世界子供ランド, 東京近郊, 横須賀, 若狭湾, みなとみらい21, 幕張ベイエリア, 東京湾 | stage card over the map (STAGE n + name), VS stage select | container; one name per 2 map rows, up to 14 cells; STAGE and digits already English |
+| 19 | ランダム, 大阪城周辺, 富士五湖, 世界子供ランド, 東京近郊, 横須賀, 若狭湾, みなとみらい21, 幕張ベイエリア, 東京湾 | stage card over the map (STAGE n + name), VS SET UP screen | container; one name per 2 map rows, up to 14 cells; STAGE and digits already English |
 | 27 | ゴジラ | VS splash | quadrant picture 256 x 64 |
 | 28 | アンギラス | " | " |
 | 29 | キングギドラ | " | " |
@@ -36,9 +37,9 @@ fight; their tiles are in the resources below, and phase 2 must reach them.
 | 72 | ロボット怪獣 / メカゴジラ | " | " |
 | 73 | バイオ怪獣 / ビオランテ | " | " |
 | 74 | 巨大蛾怪獣 / モスラ | " | " |
-| 75 | Gフォース対ゴジラ兵器 / メカゴジラ | " (VS only) | " |
-| 76 | Gフォース対ゴジラ兵器 / スーパーメカゴジラ | " (VS only) | " |
-| 77 | 万能戦艦 / 轟天号 | " (VS only) | " |
+| 75 | Gフォース対ゴジラ兵器 / メカゴジラ | enemy select (stage 8), VS select | " |
+| 76 | Gフォース対ゴジラ兵器 / スーパーメカゴジラ | enemy select (stage 8, expert), VS select | " |
+| 77 | 万能戦艦 / 轟天号 | VS select only (blank on the enemy select, stage 9) | " |
 | 163 | 飛びもの ("projectile") | placeholder tiles loaded for Anguirus, who has no projectile; never seen drawn (guess) | 24 tiles |
 
 The plates on the player select are the same 24 tiles doubled in width for mode 5 (`$C0:1663`, guess from the code), so the

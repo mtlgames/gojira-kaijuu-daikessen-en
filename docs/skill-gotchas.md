@@ -5,4 +5,7 @@
 - platform-snes.md: static disassembly misses code started as a task by a call with an inline 24-bit address (`JSL spawn : dl routine`); log executed PCs with their M/X flags and feed them to the tracer.
 - platform-snes.md: a Mode 7 screen can use a fixed tile set of all 256 2x2 patterns of 4 colours, so its tilemap is a 2bpp picture and any text can be redrawn with no font or tile limit.
 - platform-snes.md: text on a BG mode 5 screen is 512 dots wide: a 16-dot cell looks half width in a 256-wide shot.
+- emulator-qa.md §Debug tool: a warp that is a Lua coroutine (wait on RAM, press, idle) and ends with `L.stop()` needs no frame budget per scene; `scene_states.py` accepts it (the final shot and state still get written).
+- emulator-qa.md §Debug tool: a RAM flag can hold while the screen is blank or mid-scroll (6 of 109 scenes here): also require the screen's own graphics resource to have loaded, and look at every proof shot once.
+- emulator-qa.md §Hooks: headless Mesen has no pad in port 2 (`emu.setInput(.., 1)` does nothing): poke the game's own "newly pressed" byte from an exec hook where it is tested.
 - SKILL.md §TSV edits: the Edit tool also strips a trailing space at the end of a `.tbl` line (`01= `): name the space `<sp>`.

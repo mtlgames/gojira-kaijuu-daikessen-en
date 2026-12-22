@@ -29,13 +29,28 @@ C0808B C081CE` prints a slice.
 Tasks: `JSL $C0:FB95` starts the routine whose 24-bit address follows the call inline; `$C0:FC57` waits a frame, `$C0:FC4E`
 waits A frames, `JML $C0:FCDF` ends a task. The inline bytes disassemble as junk.
 
-Pads: `$051A/B` held, `$0522/3` newly pressed (player 1), `$0524/5` (player 2); A = bit 7 of `$0523` (guess for player 2).
+Pads: `$051A/B` held, `$0522/3` newly pressed (player 1), `$0524/5` (player 2); A = bit 7 of `$0523` / `$0525` (verified for both).
 
-## Forcing a screen
-`tools/debug/force.lua` (usage in its header) from a state on the title menu: press Start with `FORCE=[[0EA2=3 0EA3=2 0EAC=9]]` for the
-ending, `[[0EA2=1 0EA4=1 0EA3=1 0EAC=0]]` for the enemy select, `[[0EA2=2]]` for VS, `[[0EA2=1 053B=2]]` with `GOTO=0x809F` for
-continue. Phase 2 turns this into the scene list.
+## Forcing a screen (verified: all 109 scenes)
+`tools/debug/warp.lua` holds the scene list; `python -X utf8 tools/debug/regen.py` proves it. The hook sits at `$C0:80DA` (before the
+logos), writes the variables and moves the PC: `$8110` mode dispatch, `$8155` normal fight (splash first), `$8180` VS fight, `$8108`
+attract fight, `$809F` after a lost fight.
 
-## The game's own codes (Toho Kingdom, not tried yet)
-On the main menu, hold L+R: Y X A B = Super Mechagodzilla in VS; Up Left Right Down Y X B A = Gotengo and Tokyo Bay in VS. Holding
-Select on player 2's monster choice makes the computer play it: useful for reaching VS fights with one pad.
+More variables, all used by the warps:
+
+| Address | What |
+|---|---|
+| `$0EAD` | bit per beaten enemy; `FF` starts the last-enemy scene. Stage 8 is Super Mechagodzilla on expert (or with bit 1 of `$0EA1`), Mechagodzilla (1993) below that |
+| `$0542` | fight stage 0-8. In resource 19 the name row is stage + 1 (row 0 = random) |
+| `$0EA7` / `$0EA9` / `$0EAA` | VS cursors: player 1, player 2, stage (0 = random). `$1CDC` / `$1CDE` are the live copies on the select screen |
+| `$0EAE` | secret codes entered: bit 0 Gotengo and Tokyo Bay, bit 1 Super Mechagodzilla. A cursor on a locked character hangs the game |
+| `$1CE0` | VS select step: bits 1 and 2 = players ready, `0F` = set-up, `FF` = start |
+| `$0541` | 1 while a round is being fought |
+| `$05E8` / `$05EA` | health of player 1 / 2 (16 bit); `$053D` time (16 bit) |
+| `$0539` | round result: 1 player 1 won, 2 lost, 3 draw; bit 7 = time over |
+| `$0564` / `$0565` | rounds won |
+| `$1DBC` | staff page 0-9 (cleared at `$C0:63B1`); page 9 shows its code line 8 seconds after the names |
+
+## The game's own codes (Toho Kingdom; the button lists at `$C0:4BFB` match)
+On the main menu, hold L+R: Y X A B = Super Mechagodzilla in VS; Up Left Right Down Y X B A = Gotengo and Tokyo Bay in VS too
+(it sets both bits). Holding Select on player 2's monster choice makes the computer play it.

@@ -7,6 +7,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Build:    `python -X utf8 build.py`        -> build/gojira_en.sfc (checks the dump against `rom.sha1` first)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/gojira_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
+- Scenes:   `python -X utf8 tools/debug/regen.py [name or "glob_*" ..]` (cold boot to any screen by name, state + proof shot in `work/states/`; no names = all 109. Names: `tools/debug/scenes.tsv`)
 - Doctor:   `python -X utf8 tools/doctor_check.py` (phase-0 check: repo wiring, guard, build + smoke)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (added in phase 9; patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)

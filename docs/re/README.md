@@ -11,5 +11,5 @@ code depends on it. Addresses are for the dump in `rom.sha1`. HiROM: CPU `$C0:00
 | [engine.md](engine.md) | main loop, mode variables, tasks, screen routines, secret codes, how to force a screen | mostly verified |
 
 Tools: `tools/lz.py` (unpack), `tools/movetext.py` (text), `tools/m7pic.py` (splash and staff pictures), `tools/re/`
-(flow-following disassembler, execution / ROM-read / resource logs, contact sheets), `tools/debug/force.lua`.
+(flow-following disassembler, execution / ROM-read / resource logs, contact sheets), `tools/debug/` (warps to every screen).
 `tests/test_recon.py` checks the facts here against the ROM.
