@@ -2,8 +2,8 @@
 
     python -X utf8 build.py
 
-Checks the dump against rom.sha1 first. Then it unpacks the move list and every resource, applies the edits, and writes
-them all back with new pointers and a new checksum. There are no edits yet, so the output is the unmodified game.
+Checks the dump against rom.sha1 first. Then it reads the move list from script/moves.json, unpacks every resource, and
+writes them all back with new pointers and a new checksum. There is no English yet, so the output is the unmodified game.
 """
 import sys
 from pathlib import Path
@@ -15,6 +15,7 @@ import check_rom  # noqa: E402
 import lz  # noqa: E402
 import movetext  # noqa: E402
 import resources  # noqa: E402
+import script  # noqa: E402
 
 SRC = ROOT / "rom" / "Gojira - Kaijuu Daikessen (Japan).sfc"
 OUT = ROOT / "build" / "gojira_en.sfc"
@@ -71,7 +72,7 @@ def assemble(src, texts=None, edits=None):
 
 def build(out=OUT):
     check_rom.check()
-    rom = assemble(SRC.read_bytes())
+    rom = assemble(SRC.read_bytes(), script.texts(script.load(script.MOVES)))
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     if not out.exists() or out.read_bytes() != rom:  # the same ROM keeps its time: QA sheets are dated against it

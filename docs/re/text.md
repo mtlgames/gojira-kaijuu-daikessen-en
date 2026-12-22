@@ -6,6 +6,8 @@ Japanese is pictures ([graphics.md](graphics.md)).
 **Verified** by `tools/movetext.py` (all 8 pages decode, encode back byte for byte, no gap from `$C0:1244` to `$C0:1633`)
 and by a changed move name showing in-game (`tools/re/probe_build.py`, booted).
 
+The text to translate is in `script/moves.json`, written by `tools/script.py dump` and read by `build.py`.
+
 - **Pointers:** 8 words at `$C0:1234`, bank `$C0`, in cursor order: Godzilla, Anguirus, King Ghidorah, Gigan, Megalon,
   Mechagodzilla, Biollante, Mothra. The three VS-only characters have no page.
 - **Encoding:** one byte per cell of the font in resource 7; tilemap word = code * 2, palette 0. Table: `tbl/jp.tbl`.

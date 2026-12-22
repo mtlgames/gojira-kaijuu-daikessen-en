@@ -9,6 +9,8 @@ TIME OVER, BONUS POINT) are all English.
 
 ## Japanese to redraw
 
+Every text below, line by line, is in `script/pictures.json` (staff names included, read from the pictures at 4x).
+
 | Resource | Text | Screen | Format |
 |---|---|---|---|
 | 2 | ゴジラ 怪獣大決戦 (title logo) | title; dimmed behind SET UP | container: `$1FE0` bytes of tiles + map + palette |
