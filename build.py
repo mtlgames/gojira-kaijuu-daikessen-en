@@ -102,6 +102,8 @@ def build(out=OUT):
     out.parent.mkdir(parents=True, exist_ok=True)
     if not out.exists() or out.read_bytes() != rom:  # the same ROM keeps its time: QA sheets are dated against it
         out.write_bytes(rom)
+    strings = "".join(f"{i}\t{at:06X}\n" for i, at in movefont.addresses(rom, script.load(script.MOVES)))
+    (out.parent / "strings.tsv").write_text(strings, encoding="utf-8", newline="\n")  # for the text coverage
     return out
 
 

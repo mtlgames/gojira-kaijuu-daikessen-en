@@ -17,7 +17,7 @@ SRC = build.SRC.read_bytes()
 MOVES = script.load(script.MOVES)
 FONT = movefont.load_font()
 # Reader operands, the jump to the loader, the old text with the loader in it, the checksum, the expansion.
-ALLOWED = [(0x0DCD, 0x0DD1), (0x10B3, 0x10B8), (0x10BF, 0x10C7), (0x10F8, 0x10FC), (0x112F, 0x1133), (0x114B, 0x114F),
+ALLOWED = [(0x0DCD, 0x0DD1), (0x10B3, 0x10B8), (0x10BF, 0x10C7), (0x10F8, 0x10FC), (0x112F, 0x1133), (0x114B, 0x1151),
            (0x1156, 0x115A), (movetext.POINTERS, movetext.END), (0xFFDC, 0xFFE0), (0x280000, build.FULL)]
 
 
@@ -66,8 +66,15 @@ def test_no_english_is_the_original_rom():
     assert build.translate(SRC, [e | {"en": ""} for e in MOVES]) == SRC
 
 
-def test_the_script_fits():
-    build.translate(SRC, MOVES)
+def test_the_script_fits_and_every_text_has_its_address():
+    rom, table = build.translate(SRC, MOVES), movetext.load_table()
+    at = dict(movefont.addresses(rom, MOVES))
+    assert list(at) == [e["id"] for e in MOVES] and list(at.values()) == sorted(set(at.values()))
+    for e in MOVES:
+        if e["box"] == "move_title":
+            assert table[rom[at[e["id"]] & 0x3FFFFF]] == e["jp"][0]
+        else:
+            assert rom[(at[e["id"]] & 0x3FFFFF) - 1] == movetext.encode(e["before"], table)[-1]
 
 
 def test_limits():

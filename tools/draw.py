@@ -52,7 +52,8 @@ CENTRE = None  # as x: centred on the page
 STAFF = {
     46: [(CENTRE, 88)],
     47: [(116, 16), (140, 40), (116, 72), (140, 96), (140, 120), (116, 152), (140, 176)],
-    48: [(12, 88), (18, 112), (132, 112), (18, 136), (132, 136), (18, 160), (132, 160), (18, 184), (132, 184)],
+    # Below row 104 Mothra's wings stay clear of the left column; 協力 was short enough for the row above.
+    48: [(12, 105), (18, 127), (132, 127), (18, 147), (132, 147), (18, 167), (132, 167), (18, 187), (132, 187)],
     49: [(112, 16), (128, 40), (128, 64), (128, 88), (112, 120), (128, 144), (128, 168), (128, 192)],
     50: [(12, 136), (18, 160), (152, 160), (18, 184), (152, 184)],
     51: [(112, 8), (140, 32), (140, 56), (140, 80), (112, 112), (140, 136), (112, 168), (140, 192)],
@@ -248,7 +249,7 @@ def plate(img, texts, res):
         lines = [(t, "tiny", small, top + i * step) for i, t in enumerate(epithet)] + [(name, fits[0], big, under)]
     else:
         lines = [(t, "tiny", small, i * 6) for i, t in enumerate(epithet)]
-        lines += [(t, "tiny", big, 13 + i * 6) for i, t in enumerate(name.split(" "))]
+        lines += [(t, "tiny", big, 12 + i * 6) for i, t in enumerate(name.split(" "))]  # one row stays free below
     img.paste(ground, (0, 0, *img.size))
     for text, font, colour, y in lines:
         width = pixel_width(text, font, PLATE_SPACE)

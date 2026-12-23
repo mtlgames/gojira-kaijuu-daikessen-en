@@ -26,6 +26,8 @@ The text to translate is in `script/moves.json`, written by `tools/script.py dum
   cells; `asm/moves.asm` loads the page's own cells into font cells `$20-$BF` (32 a line, 5 lines, one DMA a frame at `$C0:10B3`)
   before the typing starts, so the reader, timing and cursor are the game's own. Letters and text are in banks `$E8-$E9`
   (`$E8:2800` = pointers and pages); the loader sits where the old text was. No English in `script/moves.json` = none of this.
+- **Line end:** the reader moved the column on after `FC` too, then `FD` blanks the cell there. After 13 cells that was column 32,
+  the next row's first cell, in the portrait's frame (seen on Biollante's page). `asm/moves.asm` stops the step at `$C0:114F`.
 - **Room:** 208 dots a line (13 cells; the 14th is for the cursor) and 5 lines a page, so on every page but Mechagodzilla's a name may
   take two lines (`\n` in `en`). Letters are 2 dots apart, 1 where a line only fits that way. "High-Temperature Geothermal
   Napalm" is 233 dots, over two lines; every other reference name in the glossary fits on one.

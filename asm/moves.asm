@@ -27,6 +27,10 @@ org $C010B3
     nop #2
 lines_loaded:
 
+; The end of a name no longer moves the column on: after 13 cells it went from 31 to 32, and the blank that a line break
+; writes there landed on the next row's first column, in the frame of the portrait.
+org $C0114F : cmp #$FC      ; was CMP #$FE
+
 ; The place of the original text.
 org $C01234
 load_lines:

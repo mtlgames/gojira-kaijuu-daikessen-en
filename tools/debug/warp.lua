@@ -200,6 +200,54 @@ for name, last in pairs { supermecha = 9, gotengo = 10 } do
   end }
 end
 
+-- Flows: played through as a player would, for the screens and fades between the scenes (tools/tour.py shoots them; they
+-- are not in scenes.tsv, as no single state is their point) ----------------------------------------------------------
+SCENES.flow_boot = { need = { 0, 1, 2, 113 }, run = function()  -- logos, title, attract fight, title again
+  title(); wait("attract fight", function() return peek(FIGHTING) == 1 end, 3000)
+  loaded[2] = nil; wait_res(2, 4000); idle(300)
+end }
+local function select_player(c)
+  cursor = c
+  warp { [MODE] = 1, [CHOSEN] = 0, [LEVEL] = 1 }
+  wait("cursor", function() return not cursor end)
+end
+-- Every page typed out to the end, reached with the cursor: the text coverage runs.
+for row, first in pairs { top = 0, bottom = 4 } do
+  SCENES["flow_moves_" .. row] = { need = { 7 }, run = function()
+    select_player(first); idle(900)
+    for _ = 1, 3 do press("right", 900) end
+  end }
+end
+-- The cursor moves on while a page is still being typed; then on into the first fight.
+SCENES.flow_select = { need = { 7, 11, 19, 38, 113 }, run = function()
+  select_player(0); idle(300)
+  for _, step in ipairs { { "right", 4 }, { "right", 12 }, { "right", 40 }, { "down", 90 }, { "left", 150 }, { "left", 6 },
+      { "left", 200 }, { "up", 3 }, { "down", 3 }, { "up", 700 } } do press(step[1], step[2]) end
+  loaded[19] = nil; press("a", 60); wait_res(19); idle(560)
+  press("right", 60); press("right", 60); press("a", 60); wait_res(38); wait_ram(FIGHTING, 1); idle(60)
+end }
+-- VS game: monster select, set-up with every stage name in turn, start, splash, fight.
+SCENES.flow_vs = { need = { 24, 19, 38, 113 }, run = function()
+  vs_select(0); press("right", 30); press("right", 30); press("left", 60)
+  press("a", 60); press2 = true
+  wait("both players ready", function() return peek(VS_STEP) & 6 == 6 end); press2 = false
+  idle(90); press("down"); press("down"); press("a", 90)
+  press("down"); press("down")
+  for _ = 1, 10 do press("right", 30) end
+  press("down"); press("a", 60); press("a", 60)  -- EXIT leaves the cursor on START
+  wait_res(38); wait_ram(FIGHTING, 1); idle(60)
+end }
+-- After a won and a lost fight, on to the next choice.
+SCENES.flow_won = { need = { 113, 11 }, run = function()
+  round(1, 0x40, 0); loaded = { [113] = 0 }; wait_res(11, 3000); idle(500)
+end }
+SCENES.flow_continue = { need = { 40 }, run = function() continue(); press("start", 900) end }
+SCENES.flow_vs_won = { need = { 113 }, run = function() round(2, 0x40, 0); idle(1800) end }
+-- The ending and the whole staff roll, up to the last page's code line.
+SCENES.flow_ending = { need = { 43, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55 }, run = function()
+  ending(0, 9); wait_res(55, 9000); idle(1200)
+end }
+
 -- Driver ------------------------------------------------------------------------------------------------------------
 local scene = SCENES[SCENE or ""]
 if SCENE and SCENE ~= "" and not scene then error("warp.lua: no scene " .. tostring(SCENE)) end

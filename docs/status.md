@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator, not started (phase 7, insert, fit, check, passed 2026-12-23). The build is fully English.
+- **Phase:** 9. Release, not started (phase 8, QA in the emulator, passed 2026-12-23). The build is fully English.
 - **Done:** phase 0; phase 1: `docs/re/` (start at its README), `tests/test_recon.py` proves the formats against the ROM.
   - The only string text is the move list: 8 pages, 33 moves. Everything else is pictures: title logo, 11 VS splash names, 11 staff
     pages, 11 name plates, the stage names. Full list: `docs/re/graphics.md`.
@@ -22,12 +22,18 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Looked at in-game from a cold boot, all 109 scenes: `work/en/` (made with `tools/debug/regen.py --out work/en`).
 - **Phase 7:** `tools/check.py --full` is the check (13 s). `tests/test_writes.py`: writes only where the build means to, no reader of the
   old move list left, no jump into a hook. `tests/test_draw.py` measures centring. `docs/polish.md`: 8 notes, all fixed or waived.
-- **Next:** phase 8 (the skill's `references/emulator-qa.md`).
-  - Copy `$SKILL/assets/visual-qa-brief.md` to `docs/`. Make contact sheets of all 109 scenes from a cold boot of the current build, with
-    Japanese twins from `rom/` (`tools/debug/regen.py --rom .. --out ..`), move lists and pictures zoomed.
-  - Verdicts with the skill's `vqa.py` and the review agent (D8), then `qa_gate.py check`; phase 8's `check` in `status.json` still holds a
-    `$SKILL` placeholder, so set it to a command that runs from the repo root.
-  - `textcover.py`: the only strings are the 8 move pages (`moves_*` scenes). Stress saves: the game has no battery save.
+- **Phase 8:** `tools/tour.py` boots both ROMs cold to all 109 scenes and through 13 flows, and makes EN|JP sheets; `tools/qa_check.py`
+  is the check (12 s): smoke, all 41 move texts shown, centring measured on 54 screens, nothing but the texts differs from the original
+  (109 screens, 270 frames of the move list), a verdict on every sheet, polish list closed. Fixed on the way: a full-width move name
+  blanked a tile of the portrait's frame, "Cooperation" lay under Mothra's wing, narrow plate letters, Super Mechagodzilla's plate.
+  - After a change to the build, from the repo root in bash: `S="$(python tools/skill.py)/scripts"`; `python -X utf8 tools/tour.py` (about
+    3 minutes, 30 s if the ROM is the same); `python -X utf8 $S/qa_gate.py todo work/qa/manifest.tsv work/qa/verdicts --out-dir work/qa/chunks`;
+    `python -X utf8 $S/vqa.py claude:claude-opus-5-6:high work/qa/chunks/chunk_<new>*.txt --verdicts work/qa/verdicts --glossary glossary.md
+    --passes 2 --jobs 6`; then `tools/qa_check.py`. Sheets with unchanged pixels keep their verdict. No `--jp`: the sheets are pairs already.
+  - No stress saves: the game has no battery save, no names to enter and no lists that grow.
+- **Next:** phase 9, release (the skill's `references/pipeline.md` §Release): `tools/release.py` from `$SKILL/assets/release.py`, README with
+  the base ROM hashes, `patchaudit.py`, agent playtest of every chapter (normal game, VS game, expert to the Gotengo) on the release
+  candidate with `play.py`, `docs/bugs.md`. Phase 9's `check` in `status.json` still holds a `<X.Y>` placeholder.
 - **Open bugs:** none.
 - **Waiting on the user:** nothing blocking. For information: the title reads GODZILLA / DESTROY ALL MONSTERS (D9 in `docs/decisions.md`);
   say so if you'd rather keep the Japanese logo.

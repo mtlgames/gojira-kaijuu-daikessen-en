@@ -142,6 +142,21 @@ def install(rom, entries, old_font):
     return patch(rom)
 
 
+def addresses(rom, entries):
+    """(id, address of its first byte) for each text of the installed move list: what tools/tour.py counts as shown."""
+    table = movetext.load_table()
+    for page, ptr in enumerate(sorted({e["ptr"] for e in entries})):
+        at = TEXT + 2 * page & 0x3FFFFF
+        start = TEXT & 0xFF0000 | int.from_bytes(rom[at:at + 2], "little")
+        data, line = rom[start & 0x3FFFFF:][:0x800], 0
+        for e in (e for e in entries if e["ptr"] == ptr):
+            if e["box"] == "move_title":
+                yield e["id"], start + len(movetext.encode(e["before"], table))
+            else:
+                yield e["id"], start + data.index(code(line, 0))  # each drawn line has its own font cells
+                line += e["en"].count("\n") + 1
+
+
 def patch(rom):
     """The ROM with asm/moves.asm applied."""
     with tempfile.TemporaryDirectory() as tmp:

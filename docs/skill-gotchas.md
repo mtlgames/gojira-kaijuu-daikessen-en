@@ -20,4 +20,12 @@
 - graphics.md §Edit and re-import: a logo over its tile budget (263 of 253 cells) fitted once each line of lettering started on an 8-dot row.
 - SKILL.md §TSV edits: the Edit tool also strips a trailing space at the end of a `.tbl` line (`01= `): name the space `<sp>`.
 - pipeline.md §Checks: assembling the hooks onto an all-00 and all-FF image fails in asar (title check, empty stderr text): keep the real header bytes `$FFB0-$FFFF` in both images.
+- emulator-qa.md §Visual QA: write flow scenes (coroutines that play on through several screens) into the same warp.lua: they show the fades, results and page changes no still shows, and shots of both ROMs at the same frames pair up by file name.
+- emulator-qa.md §Visual QA: a game with fixed timing lets a script compare each English shot with the original's at the same frame, with the text areas masked: 0 pixels may differ (`tools/qa_check.py` here). It finds what no text check looks for: a line that filled its box blanked one tile of the picture frame on the row below, which the reviewers saw on the full-screen still but not on the flow sheets (those cut the frame away).
+- emulator-qa.md §Visual QA: a colour that differs from the original in a still may be a blink phase: shoot the original on the 140 frames around it and look for one with 0 different pixels.
+- emulator-qa.md §Visual QA: cuts for zoomed sheets taken from one screen can miss text on another (a fifth move on one page of eight): take the box from the longest entry.
+- platform-snes.md §Engine patching: a text writer may step its column once more on the end-of-line code: a line that fills the row then writes at column 32, which is column 0 of the next row.
+- emulator-qa.md §Visual QA: `vqa.py --jp` halves every sheet over 449 px wide: it calls `sheet.py --compare --zoom 1`, and `sheet.py` then defaults to `--div 2`; pass `--div 1`. Not fixed in the skill; `tools/tour.py` here makes the EN|JP pairs itself, tile by tile, which is also easier to compare than two whole sheets.
+- emulator-qa.md §Visual QA: `sheet.diff` compares pixel by pixel, in Python; skip rows that are equal first (most are, from shot to shot).
+- emulator-qa.md §Visual QA: `sheet.py` puts 512-dot hi-res shots and 256-dot ones in one sheet at different scales; cut the text out of the hi-res screens or halve them first (`tools/tour.py` here).
 - pipeline.md §Checks: a raw byte scan for jumps into a hook hits `E2 20 C2 10` (SEP #$20, REP #$10) as `JSR $10C2`; skip that sequence.
