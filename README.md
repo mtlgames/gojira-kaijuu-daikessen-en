@@ -11,7 +11,24 @@ helps most.
 
 ## Translation status
 
-In progress: all text and pictures are in English in the build; testing comes next. See `docs/status.md`.
+Complete: the game is fully in English.
+
+| Part | Status |
+|---|---|
+| Title logo | English (new lettering: Godzilla / Destroy All Monsters) |
+| Move lists on the monster select (33 moves) | English |
+| Name plates and the big names before a fight | English |
+| Stage names | English |
+| Staff roll and the secret codes after it | English |
+| Menus, fight screens, win and bonus screens | already English in the Japanese game, unchanged |
+
+Tested in MesenCE (a Mesen 2 fork): every screen beside the original, and playthroughs of the normal game, the expert game up to
+the last hidden stage and the VS game. Not tested on a real console. Start from power-on: savestates of the Japanese version show
+garbled text.
+
+Base ROM: `Gojira - Kaijuu Daikessen (Japan)` (No-Intro), 2,621,440 bytes, no copier header, CRC32 `29CE8E57`, MD5
+`a8979138569ec2a9ecdba69334593ccc`, SHA-1 `65c9f398935ddf361680b8def278d35771b1e09c`. The patched ROM is 4,194,304 bytes; its
+hashes are in the README of the patch.
 
 ## What's here
 

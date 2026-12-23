@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release, not started (phase 8, QA in the emulator, passed 2026-12-23). The build is fully English.
+- **Phase:** 9. Release: v1.0 is built and verified (2026-12-23), not published. All phases are done; the game is fully English.
 - **Done:** phase 0; phase 1: `docs/re/` (start at its README), `tests/test_recon.py` proves the formats against the ROM.
   - The only string text is the move list: 8 pages, 33 moves. Everything else is pictures: title logo, 11 VS splash names, 11 staff
     pages, 11 name plates, the stage names. Full list: `docs/re/graphics.md`.
@@ -31,9 +31,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
     `python -X utf8 $S/vqa.py claude:claude-opus-5-6:high work/qa/chunks/chunk_<new>*.txt --verdicts work/qa/verdicts --glossary glossary.md
     --passes 2 --jobs 6`; then `tools/qa_check.py`. Sheets with unchanged pixels keep their verdict. No `--jp`: the sheets are pairs already.
   - No stress saves: the game has no battery save, no names to enter and no lists that grow.
-- **Next:** phase 9, release (the skill's `references/pipeline.md` §Release): `tools/release.py` from `$SKILL/assets/release.py`, README with
-  the base ROM hashes, `patchaudit.py`, agent playtest of every chapter (normal game, VS game, expert to the Gotengo) on the release
-  candidate with `play.py`, `docs/bugs.md`. Phase 9's `check` in `status.json` still holds a `<X.Y>` placeholder.
+- **Phase 9:** `python -X utf8 tools/release.py --version 1.0 --force` runs every gate, then writes
+  `release/Gojira_Kaijuu_Daikessen_EN_v1.0.zip` (BPS patch + README from `docs/patch/README.md`; 25 s). ROM SHA-1
+  `97eb2322fa786facf3afceb6c4bd5a7b927fd9d9`. Four agent playtests from a cold boot (normal, expert to the Gotengo, VS with the secret
+  code, one without cheats): no issues, `docs/bugs.md`; brief for the next one: `docs/playtester-brief.md`.
+- **Next:** publishing, only when the user says so (the skill's `references/pipeline.md` §Publish). After any change to the build: the
+  phase 8 steps above, then the release command with a new version number.
 - **Open bugs:** none.
-- **Waiting on the user:** nothing blocking. For information: the title reads GODZILLA / DESTROY ALL MONSTERS (D9 in `docs/decisions.md`);
+- **Waiting on the user:** nothing blocking. Publishing v1.0 is your call; not tested on a real console. For information: the title reads GODZILLA / DESTROY ALL MONSTERS (D9 in `docs/decisions.md`);
   say so if you'd rather keep the Japanese logo.

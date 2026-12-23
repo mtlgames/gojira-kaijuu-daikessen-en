@@ -52,5 +52,5 @@ More variables, all used by the warps:
 | `$1DBC` | staff page 0-9 (cleared at `$C0:63B1`); page 9 shows its code line 8 seconds after the names |
 
 ## The game's own codes (Toho Kingdom; the button lists at `$C0:4BFB` match)
-On the main menu, hold L+R: Y X A B = Super Mechagodzilla in VS; Up Left Right Down Y X B A = Gotengo and Tokyo Bay in VS too
+On the title screen, before start is pressed (on the main menu they don't take; verified by a playtest), hold L+R: Y X A B = Super Mechagodzilla in VS; Up Left Right Down Y X B A = Gotengo and Tokyo Bay in VS too
 (it sets both bits). Holding Select on player 2's monster choice makes the computer play it.

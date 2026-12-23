@@ -3,7 +3,8 @@
 --   scene_states.py regen (python -X utf8 tools/debug/regen.py) also passes SCENE_FLAG/SCENE_VAL: then the run ends as
 --   soon as the scene's steps are done, and SCENE_OK needs both that RAM byte and the screen's own resources (`need`),
 --   loaded after the warp. Without SCENE_FLAG the game goes on, so --shot-every shows what follows (STOP=1 ends it).
---   --var GOD=1 keeps player 1's health up in a fight (WIN=1 empties player 2's instead).
+--   --var GOD=1 keeps player 1's health up in a fight (WIN=1 empties player 2's instead). Without SCENE these are the
+--   playtester's cheats (play.py --script); PAD2=1: on the VS select screen, player 1's L is player 2's A.
 -- How it works: the main loop starts the logos and the title screen at $C0:80DA. The hook there writes the mode variables
 -- and moves the PC to the branch that runs the wanted mode (docs/re/engine.md); then a coroutine waits on RAM and
 -- presses buttons.
@@ -25,7 +26,9 @@ L.on_exec(0xC08723, 0xC08723, function() loaded[emu.getState()["cpu.a"] & 0xFF] 
 
 -- Player 2 has no pad in the headless emulator: put A in the game's own "newly pressed" byte where VS select tests it.
 local press2 = false
-L.on_exec(0xC02423, 0xC02423, function() if press2 then poke(0x0525, 0x80) end end)
+L.on_exec(0xC02423, 0xC02423, function()
+  if press2 or PAD2 and peek(0x051B) & 0x20 ~= 0 then poke(0x0525, 0x80) end
+end)
 
 -- Steps, called from a scene's coroutine; `limit` frames without success fail the scene.
 local function idle(n) for _ = 1, n do coroutine.yield() end end
