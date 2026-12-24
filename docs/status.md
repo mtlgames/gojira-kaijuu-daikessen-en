@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release: v1.0 is built and verified (2026-12-23), not published. All phases are done; the game is fully English.
+- **Phase:** 9. Release: v1.0 is published (2026-12-24, GitHub release `v1.0`). All phases are done; the game is fully English.
 - **Done:** phase 0; phase 1: `docs/re/` (start at its README), `tests/test_recon.py` proves the formats against the ROM.
   - The only string text is the move list: 8 pages, 33 moves. Everything else is pictures: title logo, 11 VS splash names, 11 staff
     pages, 11 name plates, the stage names. Full list: `docs/re/graphics.md`.
@@ -35,8 +35,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
   `release/Gojira_Kaijuu_Daikessen_EN_v1.0.zip` (BPS patch + README from `docs/patch/README.md`; 25 s). ROM SHA-1
   `97eb2322fa786facf3afceb6c4bd5a7b927fd9d9`. Four agent playtests from a cold boot (normal, expert to the Gotengo, VS with the secret
   code, one without cheats): no issues, `docs/bugs.md`; brief for the next one: `docs/playtester-brief.md`.
-- **Next:** publishing, only when the user says so (the skill's `references/pipeline.md` §Publish). After any change to the build: the
-  phase 8 steps above, then the release command with a new version number.
+- **Human QA:** the user opened a session on the v1.0 build (2026-12-24) and filed no reports.
+- **Next:** player bug reports (`gh issue list --label bug`). `tools/clean.py` was run after publishing: build and emulator downloads are
+  gone, so start with Setup and Build in `AGENTS.md`. After any change to the build: the phase 8 steps above, then the release command
+  with a new version number; publish it only when the user says so.
 - **Open bugs:** none.
-- **Waiting on the user:** nothing blocking. Publishing v1.0 is your call; not tested on a real console. For information: the title reads GODZILLA / DESTROY ALL MONSTERS (D9 in `docs/decisions.md`);
-  say so if you'd rather keep the Japanese logo.
+- **Waiting on the user:** nothing. Not tested on a real console.
